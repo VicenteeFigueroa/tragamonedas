@@ -1,0 +1,56 @@
+@startuml
+
+package cl.ucn.disc.ads.tragamonedas {
+
+  package model {
+    class Box <<domain>> {
+      - NUMERO_RUEDAS : int
+      - ruedas: List<Rueda>
+      + Box()
+      + realizarApuesta(valorApuesta: int) : int
+      - girarRuedas() : void
+      - getPremio(apuesta: int) : int
+      - isValorRuedasIgualesDistintoDeCero() : boolean
+      + getRuedasValues() : List<Character>
+    }
+
+    class Rueda <<domain>> {
+      - RANDOM : Random
+      - MAX_VALUE : int
+      - valor : int
+      + Rueda()
+      + girarAlAzar() : void
+      + getValor() : int
+      + getChar() : char
+    }
+  }
+
+  package services {
+    class TragamonedasImpl {
+      - box: Box
+      - saldo : int
+      + TragamonedasImpl(saldo: int)
+      + realizarApuesta(apuesta: int) : int
+      + getRuedasValues() : List<Character>
+      + getSaldo() : int
+    }
+
+    interface Tragamonedas {
+      + realizarApuesta(apuesta: int): int
+      + getRuedasValues(): List<Character>
+      + getSaldo(): int
+    }
+  }
+
+  class TheMain {
+    - IN : Scanner
+    + main(args: String[]) : void
+  }
+}
+
+TheMain -up-> TragamonedasImpl : uses
+TragamonedasImpl .right.|> Tragamonedas : <<implements>>
+TragamonedasImpl -up-> "1" Box : - box
+Box *-right-> "3" Rueda :  - ruedas
+
+@enduml
